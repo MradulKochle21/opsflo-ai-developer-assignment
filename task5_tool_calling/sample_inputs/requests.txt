@@ -1,0 +1,7 @@
+Calculate the downtime cost for 8 hours at ₹1,500 per hour.
+Estimate the repair cost with ₹5,000 for parts and ₹3,000 for labour.
+Summarize this maintenance report: Pump P-101 was inspected on Monday after operators reported low discharge pressure. The mechanical seal on the pump was leaking and the impeller showed cavitation damage. The seal was replaced and the pump was returned to service at normal pressure. The technician also swept the pump room. The impeller should be replaced at the next planned shutdown.
+The line was down 6 hours at ₹2,000 per hour, and the fix took ₹4,500 in parts and ₹1,500 in labour. What did each cost?
+What is the downtime cost for 5 hours?
+Calculate the downtime cost for -3 hours at ₹2,000 per hour.
+Who invented the telephone?

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maintenance desk</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Maintenance desk</h1>
+  <nav role="tablist" aria-label="Tasks">
+    <button role="tab" id="tab-complaint" aria-controls="complaint" aria-selected="true">Report a fault</button>
+    <button role="tab" id="tab-tools" aria-controls="tools" aria-selected="false">Costs and summaries</button>
+  </nav>
+</header>
+
+<main>
+  <section id="complaint" role="tabpanel" aria-labelledby="tab-complaint">
+    <div class="columns">
+      <form>
+        <label for="complaint-text">What is wrong with the equipment?</label>
+        <textarea id="complaint-text" maxlength="2000" rows="5" required></textarea>
+        <button class="primary">Classify and save</button>
+        <p class="error" role="alert"></p>
+        <h2>Try an example</h2>
+        <ul class="examples">
+          <li><button type="button">Motor wiring is damaged</button></li>
+          <li><button type="button">Conveyor belt is making noise</button></li>
+          <li><button type="button">Pressure gauge on boiler 2 shows zero but the boiler is clearly running</button></li>
+          <li><button type="button">Something is wrong with the machine</button></li>
+        </ul>
+      </form>
+      <div class="result" aria-live="polite"><p class="empty">The classified complaint appears here.</p></div>
+    </div>
+    <h2>Saved in the SQL database</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>ID</th><th>Complaint</th><th>Category</th><th>Priority</th><th>Classified by</th><th>Created</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+    <div class="columns">
+      <form>
+        <label for="tools-text">What do you need worked out?</label>
+        <textarea id="tools-text" maxlength="6000" rows="5" required></textarea>
+        <button class="primary">Send request</button>
+        <p class="error" role="alert"></p>
+        <h2>Try an example</h2>
+        <ul class="examples">
+          <li><button type="button">Calculate the downtime cost for 8 hours at ₹1,500 per hour.</button></li>
+          <li><button type="button">The line was down 6 hours at ₹2,000 per hour, and the fix took ₹4,500 in parts and ₹1,500 in labour. What did each cost?</button></li>
+          <li><button type="button">Summarize this maintenance report: Pump P-101 was inspected on Monday after operators reported low discharge pressure. The mechanical seal on the pump was leaking and the impeller showed cavitation damage. The seal was replaced and the pump was returned to service at normal pressure. The technician also swept the pump room. The impeller should be replaced at the next planned shutdown.</button></li>
+          <li><button type="button">Calculate the downtime cost for -3 hours at ₹2,000 per hour.</button></li>
+          <li><button type="button">Who invented the telephone?</button></li>
+        </ul>
+      </form>
+      <div class="result" aria-live="polite"><p class="empty">The model's decision, the tool calls and the answer appear here.</p></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

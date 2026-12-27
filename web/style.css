@@ -1,0 +1,80 @@
+@font-face { font-family: Barlow; font-weight: 400; src: url(/fonts/barlow-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; src: url(/fonts/barlow-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url(/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; src: url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); }
+
+:root {
+  --ground: #e3e9e6;
+  --panel: #f8faf9;
+  --ink: #16231e;
+  --quiet: #52635b;
+  --line: #b9c5bf;
+  --enamel: #1f5443;
+  --high: #b3261e;
+  --medium: #8a5a00;
+  --low: #3d5a80;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.5 Barlow, sans-serif; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--medium); outline-offset: 2px; }
+
+header { background: var(--enamel); color: #fff; padding: 20px max(24px, calc((100% - 1120px) / 2)) 0;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 32px; }
+h1 { font: 600 34px/1 "Barlow Condensed", sans-serif; margin: 0 0 18px; }
+h2 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
+nav { display: flex; gap: 4px; }
+nav button { border: 0; background: none; color: #cfe0d9; padding: 10px 18px 12px; border-radius: 6px 6px 0 0; }
+nav button[aria-selected="true"] { background: var(--ground); color: var(--ink); font-weight: 600; }
+nav button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+
+main { max-width: 1168px; margin: 0 auto; padding: 32px 24px 64px; }
+.columns { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+label { display: block; font-weight: 600; margin-bottom: 8px; }
+textarea { width: 100%; padding: 12px; background: #fff; border: 1px solid var(--quiet); border-radius: 6px; resize: vertical; }
+.primary { margin-top: 12px; padding: 10px 20px; border: 0; border-radius: 6px; background: var(--enamel); color: #fff; font-weight: 600; }
+.primary:hover { background: #163f32; }
+.primary:disabled { background: var(--quiet); cursor: wait; }
+.error { color: var(--high); margin: 12px 0 0; }
+.error:empty { display: none; }
+
+.examples { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.examples button { width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 9px 4px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.examples button:hover { background: var(--panel); }
+
+.result { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 24px; min-height: 340px; }
+.empty { color: var(--quiet); margin: 0; }
+.verdict { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 0 0 16px; }
+.verdict dt, .step h3 { font-size: 15px; font-weight: 400; color: var(--quiet); margin: 0; }
+.verdict dd { margin: 0; font: 600 40px/1.1 "Barlow Condensed", sans-serif; }
+.High { color: var(--high); }
+.Medium { color: var(--medium); }
+.Low { color: var(--low); }
+td.High, td.Medium, td.Low { font-weight: 600; }
+
+.step { padding: 0 0 18px; }
+.step p { margin: 2px 0 0; }
+.answer { font-size: 21px; line-height: 1.4; }
+.tool { border-top: 1px solid var(--line); padding: 14px 0 18px; }
+.tool h3 { font: 400 16px/1.4 "IBM Plex Mono", monospace; color: var(--ink); overflow-wrap: anywhere; }
+.tool p { margin: 6px 0 0; overflow-wrap: anywhere; }
+.tool .rejected { color: var(--high); }
+details { border-top: 1px solid var(--line); padding-top: 12px; }
+summary { cursor: pointer; font-weight: 600; }
+pre { font: 400 14px/1.55 "IBM Plex Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0 0; max-height: 420px; overflow-y: auto; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); font-size: 16px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; }
+td:nth-child(2) { min-width: 260px; }
+td:last-child { white-space: nowrap; }
+
+@media (max-width: 800px) {
+  .columns { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  nav button { padding-inline: 12px; }
+}
