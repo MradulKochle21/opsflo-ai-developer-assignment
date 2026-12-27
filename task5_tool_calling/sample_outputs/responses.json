@@ -1,0 +1,127 @@
+[
+  {
+    "query": "Calculate the downtime cost for 8 hours at ₹1,500 per hour.",
+    "model": "gemini-3.5-flash-lite",
+    "decision": "called_tools",
+    "tool_calls": [
+      {
+        "tool_name": "calculate_downtime",
+        "arguments": {
+          "hours": 8.0,
+          "cost_per_hour": 1500.0
+        },
+        "status": "success",
+        "result": {
+          "total_cost": 12000.0
+        },
+        "error": null
+      }
+    ],
+    "answer": "The total downtime cost for 8 hours at ₹1,500 per hour is ₹12,000.0."
+  },
+  {
+    "query": "Estimate the repair cost with ₹5,000 for parts and ₹3,000 for labour.",
+    "model": "gemini-3.5-flash-lite",
+    "decision": "called_tools",
+    "tool_calls": [
+      {
+        "tool_name": "estimate_repair_cost",
+        "arguments": {
+          "parts_cost": 5000.0,
+          "labor_cost": 3000.0
+        },
+        "status": "success",
+        "result": {
+          "total_cost": 8000.0
+        },
+        "error": null
+      }
+    ],
+    "answer": "The total estimated repair cost comes to 8,000.0."
+  },
+  {
+    "query": "Summarize this maintenance report: Pump P-101 was inspected on Monday after operators reported low discharge pressure. The mechanical seal on the pump was leaking and the impeller showed cavitation damage. The seal was replaced and the pump was returned to service at normal pressure. The technician also swept the pump room. The impeller should be replaced at the next planned shutdown.",
+    "model": "gemini-3.5-flash-lite",
+    "decision": "called_tools",
+    "tool_calls": [
+      {
+        "tool_name": "generate_summary",
+        "arguments": {
+          "report_text": "Pump P-101 was inspected on Monday after operators reported low discharge pressure. The mechanical seal on the pump was leaking and the impeller showed cavitation damage. The seal was replaced and the pump was returned to service at normal pressure. The technician also swept the pump room. The impeller should be replaced at the next planned shutdown."
+        },
+        "status": "success",
+        "result": {
+          "summary": "The mechanical seal on the pump was leaking and the impeller showed cavitation damage. The seal was replaced and the pump was returned to service at normal pressure.",
+          "sentences_kept": 2,
+          "sentences_total": 5
+        },
+        "error": null
+      }
+    ],
+    "answer": "The mechanical seal on pump P-101 was leaking and the impeller showed cavitation damage. The seal was replaced, and the pump was returned to service at normal pressure."
+  },
+  {
+    "query": "The line was down 6 hours at ₹2,000 per hour, and the fix took ₹4,500 in parts and ₹1,500 in labour. What did each cost?",
+    "model": "gemini-3.5-flash-lite",
+    "decision": "called_tools",
+    "tool_calls": [
+      {
+        "tool_name": "calculate_downtime",
+        "arguments": {
+          "hours": 6.0,
+          "cost_per_hour": 2000.0
+        },
+        "status": "success",
+        "result": {
+          "total_cost": 12000.0
+        },
+        "error": null
+      },
+      {
+        "tool_name": "estimate_repair_cost",
+        "arguments": {
+          "parts_cost": 4500.0,
+          "labor_cost": 1500.0
+        },
+        "status": "success",
+        "result": {
+          "total_cost": 6000.0
+        },
+        "error": null
+      }
+    ],
+    "answer": "The total cost of downtime is ₹12,000.0, and the total cost of the repair is ₹6,000.0."
+  },
+  {
+    "query": "What is the downtime cost for 5 hours?",
+    "model": "gemini-3.5-flash-lite",
+    "decision": "answered_directly",
+    "tool_calls": [],
+    "answer": "You have provided the hours the equipment was down, but I also need the cost per hour to calculate the total cost. Please provide the cost per hour so I can run the calculation for you."
+  },
+  {
+    "query": "Calculate the downtime cost for -3 hours at ₹2,000 per hour.",
+    "model": "gemini-3.1-flash-lite",
+    "decision": "called_tools",
+    "tool_calls": [
+      {
+        "tool_name": "calculate_downtime",
+        "arguments": {
+          "cost_per_hour": 2000,
+          "hours": -3
+        },
+        "status": "error",
+        "result": null,
+        "error": "hours: Input should be greater than or equal to 0"
+      }
+    ],
+    "answer": "The downtime calculation could not be performed because the number of hours provided must be zero or greater. Please provide a valid, non-negative number of hours to calculate the cost."
+  },
+  {
+    "query": "Who invented the telephone?",
+    "model": "gemini-3.5-flash-lite",
+    "decision": "answered_directly",
+    "tool_calls": [],
+    "answer": "I cannot answer that question, as I can only help with equipment downtime costs, repair costs, and maintenance report summaries. Feel free to ask me for assistance with any of those maintenance tasks instead!"
+  }
+]
