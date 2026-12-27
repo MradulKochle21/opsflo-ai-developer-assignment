@@ -25,7 +25,7 @@ def run(query: str, llm: LLMClient, log: ExecutionLog) -> AgentResponse:
     if len(query) > MAX_QUERY_LENGTH:
         raise ValueError(f"The request is longer than {MAX_QUERY_LENGTH} characters.")
 
-    log.write("user_query", query=query, model=llm.model)
+    log.write("user_query", query=query)
     messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": query}]
     results: list[ToolResult] = []
 
@@ -34,6 +34,7 @@ def run(query: str, llm: LLMClient, log: ExecutionLog) -> AgentResponse:
         calls = message.tool_calls or []
         log.write(
             "model_decision",
+            model=llm.model,
             decision="call_tools" if calls else "final_answer",
             tools=[call.function.name for call in calls],
         )

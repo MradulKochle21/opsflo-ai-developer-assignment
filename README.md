@@ -38,7 +38,7 @@ cp .env.example .env            # Windows: copy .env.example .env
 
 ## Configuration
 
-Set `LLM_API_KEY` in `.env`. The default provider is Google Gemini, and a [free key](https://aistudio.google.com/apikey) is enough. To use another provider, also set `LLM_BASE_URL` and `LLM_MODEL`; the provider must support the OpenAI chat completions format with tool calling.
+Set `LLM_API_KEY` in `.env`. The default provider is Google Gemini, and a [free key](https://aistudio.google.com/apikey) is enough. To use another provider, also set `LLM_BASE_URL` and `LLM_MODEL`; the provider must support the OpenAI chat completions format with tool calling. `LLM_MODEL` can list several models separated by commas. If one is busy or over its limit, the next one is tried.
 
 Without a key, Task 1 uses keyword rules and says so in its output. Task 5 needs an LLM and stops with a clear message.
 
